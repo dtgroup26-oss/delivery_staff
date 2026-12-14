@@ -1,0 +1,41 @@
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Generated native folders (Continuous Native Generation)
+/android
+/ios
+.kotlin/
+
+# Build outputs
+*.apk
+*.aab
+
+# Secrets / signing
+google-services.json
+.env
+.env*.local
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+
+# Metro / TS / logs
+.metro-health-check*
+*.tsbuildinfo
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.orig.*
+
+# OS
+.DS_Store
+Thumbs.db
