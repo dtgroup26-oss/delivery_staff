@@ -20,7 +20,7 @@
         "buildType": "apk"
       },
       "env": {
-        "RIDER_API_URL": "https://api.example.com"
+        "RIDER_API_URL": "https://api.freshandsafeonline.com"
       }
     },
     "production": {
@@ -29,7 +29,7 @@
         "buildType": "apk"
       },
       "env": {
-        "RIDER_API_URL": "https://api.example.com"
+        "RIDER_API_URL": "https://api.freshandsafeonline.com"
       }
     }
   }

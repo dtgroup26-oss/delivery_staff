@@ -121,7 +121,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     },
     extra: {
       ...config.extra,
-      apiUrl: process.env.RIDER_API_URL || config.extra?.apiUrl || 'http://10.0.2.2:8000',
+      apiUrl: process.env.RIDER_API_URL || config.extra?.apiUrl || 'https://api.freshandsafeonline.com',
       ...(projectId || config.extra?.eas?.projectId
         ? { eas: { ...config.extra?.eas, projectId: projectId || config.extra?.eas?.projectId } }
         : {}),

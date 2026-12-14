@@ -117,7 +117,7 @@ export default function LoginScreen() {
                 autoCapitalize="none"
                 autoCorrect={false}
                 keyboardType="url"
-                placeholder="https://api.example.com"
+                placeholder="https://api.freshandsafeonline.com"
                 placeholderTextColor={colors.grey}
               />
               <Pressable onPress={() => setServer(defaultServerUrl())} hitSlop={8}>

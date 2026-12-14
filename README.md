@@ -8,14 +8,14 @@ Built with Expo SDK 58 + TypeScript + expo-router. Android only, installed as an
 
 | Screen | What it does |
 |---|---|
-| Login | Phone + password. Server address under **Advanced** (default from `extra.apiUrl`, saved on the phone). Token kept in secure storage. Any `401` logs the rider out with the server's message. |
+| Login | Phone + password. Server address is built in (`extra.apiUrl`); development builds can change it under **Advanced**. Token kept in secure storage. Any `401` logs the rider out with the server's message. |
 | Home | Big Online/Offline switch (`PUT /rider/duty`, shows the server's message if the admin has not enabled the rider), today's stats, active orders with status chips, pull to refresh, **Route plan** when there are 2+ orders. Warnings for: store closed / past closing time while online ("Go offline?"), documents expiring within 15 days or expired, new app version. |
 | New order offer | Full-screen with countdown ring, store, customer area, distances, item count and amount. Accept / Reject (quick reason chips + "Other"). Loops a loud alert sound and vibrates until accepted, rejected or expired. "Already taken" (`409`) closes the offer with the server's message. |
 | Order | Status actions in order, customer name / house / address / landmark, customer note, call customer / call store, items, map with the route for the next leg (distance, ETA, "approximate" flag) and **Navigate** (opens Google Maps). |
 | Route plan | All stops numbered on the map in the suggested order with one **Navigate** button. |
 | History | Past orders, infinite scroll. |
 | Stats | Today / week / month: deliveries, delivery km, total km on duty, average minutes, rejected. |
-| Profile | Name, phone, vehicle, store, documents, permission status, app version, server, Logout. |
+| Profile | Name, phone, vehicle, store, documents, permission status, app version (and server, in development builds), Logout. |
 
 How offers reach the phone:
 
@@ -54,9 +54,9 @@ src/lib/                 api client, storage, location task + queue, notificatio
 
 ### Server address (`extra.apiUrl`)
 
-The default server shown on the login screen. Riders can change it under **Advanced** on the login screen; it is saved on the phone. Enter the server root (for example `https://api.example.com`). The app adds `/api/v1` itself. If you paste a URL that already ends in `/api/v1`, the app removes it.
+The server the app talks to: `https://api.freshandsafeonline.com`. Release APKs always use the built-in address; only development builds show **Advanced** on the login screen to change it (saved on the phone). Enter the server root (for example `https://api.freshandsafeonline.com`). The app adds `/api/v1` itself. If you paste a URL that already ends in `/api/v1`, the app removes it.
 
-Set it at build time with the `RIDER_API_URL` env var. **Before the first real build, change `RIDER_API_URL` in `eas.json`** (`preview` and `production` profiles; it is a placeholder `https://api.example.com` right now). Without the env var the default is `http://10.0.2.2:8000` (the local backend as seen from the Android emulator).
+Set it at build time with the `RIDER_API_URL` env var. `eas.json` sets `https://api.freshandsafeonline.com` for the `preview` and `production` profiles and `http://10.0.2.2:8000` (the local backend as seen from the Android emulator) for `development`. Without the env var the default is the production address.
 
 Release APKs only allow **https** servers. Plain `http://` works only in development builds.
 

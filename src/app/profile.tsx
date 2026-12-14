@@ -86,7 +86,7 @@ export default function ProfileScreen() {
         <Label>APP</Label>
         <Row k="Version" v={appVersion()} />
         {profile?.app?.latest_version ? <Row k="Latest" v={profile.app.latest_version} /> : null}
-        <Row k="Server" v={server} />
+        {__DEV__ ? <Row k="Server" v={server} /> : null}
       </Card>
 
       <Button title="Log out" variant="danger" onPress={confirmLogout} loading={busy} />

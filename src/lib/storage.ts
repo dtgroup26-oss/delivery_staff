@@ -8,11 +8,11 @@ const LOGOUT_MSG_KEY = 'rider_logout_message';
 
 export function defaultServerUrl(): string {
   const extra = Constants.expoConfig?.extra as { apiUrl?: string } | undefined;
-  return normalizeServerUrl(extra?.apiUrl || 'http://10.0.2.2:8000');
+  return normalizeServerUrl(extra?.apiUrl || 'https://api.freshandsafeonline.com');
 }
 
 /**
- * The rider types the server root (e.g. https://api.example.com). If they paste the full
+ * The rider types the server root (e.g. https://api.freshandsafeonline.com). If they paste the full
  * API base (…/api/v1) we strip it, so both forms work.
  */
 export function normalizeServerUrl(url: string): string {
