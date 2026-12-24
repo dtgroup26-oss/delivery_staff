@@ -75,7 +75,7 @@ Android push goes through Firebase Cloud Messaging:
 
 1. Create a free Firebase project, then add an Android app with the package name **`com.freshandsafe.rider`**, then download `google-services.json`.
 2. For local builds, put it in this folder (next to `app.config.ts`). It is gitignored. `app.config.ts` sets `android.googleServicesFile` only when the file exists.
-3. For EAS Build, the gitignored file is not uploaded. Add it as an EAS environment variable of type **file** named `GOOGLE_SERVICES_JSON` (expo.dev → project → Environment variables, or `npx eas-cli@latest env:create --name GOOGLE_SERVICES_JSON --type file --value ./google-services.json --environment preview --environment production --visibility secret`). `app.config.ts` uses it when present.
+3. For EAS Build, the gitignored file is not uploaded. Add it as an EAS environment variable of type **file** named `GOOGLE_SERVICES_JSON` (expo.dev → project → Environment variables, or `npx eas-cli@latest env:set --name GOOGLE_SERVICES_JSON --type file --value ./google-services.json --environment preview --environment production --visibility secret`). `app.config.ts` uses it when present.
 4. Upload the FCM V1 service-account key to the Expo project (expo.dev → project → Credentials → Android → FCM V1), so Expo's push service can send to the phones.
 
 ## Running a development build
@@ -128,5 +128,5 @@ To release an update: build a new APK (higher `version` + `versionCode`, same si
 ## Notes / limits
 
 - The map uses Leaflet + OpenStreetMap tiles loaded from the internet (unpkg + tile.openstreetmap.org). No Google Maps key is needed. Turn-by-turn navigation opens the Google Maps app.
-- The app icon and splash are still the Expo defaults in `assets/`. Replace `icon.png`, `android-icon-*.png` and `splash-icon.png` with Fresh & Safe artwork (same sizes) before the first release build.
+- The app icon and splash use the Fresh & Safe logo (fish emblem for the launcher icon, full logo for the splash).
 - iPhone is not supported (would need an Apple developer account).

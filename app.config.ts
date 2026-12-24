@@ -48,7 +48,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       package: 'com.freshandsafe.rider',
       versionCode: 1,
       adaptiveIcon: {
-        backgroundColor: '#E6F9FC',
+        backgroundColor: '#FFFFFF',
         foregroundImage: './assets/android-icon-foreground.png',
         backgroundImage: './assets/android-icon-background.png',
         monochromeImage: './assets/android-icon-monochrome.png',

@@ -18,6 +18,8 @@ expo-env.d.ts
 
 # Secrets / signing
 google-services.json
+*firebase-adminsdk*.json
+*service-account*.json
 .env
 .env*.local
 *.jks
