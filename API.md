@@ -9,7 +9,7 @@ Errors come as `{"detail": "message for the rider"}` (show it as is).
 |---|---|---|---|
 | POST | `/rider/auth/login` | `{phone, password, app_version}` | `{access_token, token_type, rider: Profile}`. Every login starts **off duty** (and drops any offer left open on another phone): going online is what asks for location. |
 | GET | `/rider/me?app_version=1.0.0` | | `Profile` |
-| PUT | `/rider/push-token` | `{token}` (Expo push token, or null) | `{ok}` |
+| PUT | `/rider/push-token` | `{token}` (Firebase token, or null) | `{ok, push}` (`push: false` = the server cannot send push, so the app looks for offers itself) |
 | POST | `/rider/auth/logout` | | `{ok}` (goes offline, clears push token) |
 
 `Profile`:
@@ -85,4 +85,4 @@ The server treats a rider as reachable only if it heard from the app in the last
 ## Live channel
 `ws(s)://{SERVER}/ws/rider`; first message `{"type":"auth","token":"<token>"}` within 10 s (server answers `{"type":"auth_ok"}`, or closes with code 4401 if the login is refused or later revoked); then send `"ping"` every 25 s. Messages (`type`):
 `new_offer` (Offer fields), `offer_expired`, `offer_cancelled`, `order_assigned`, `order_removed`, `order_cancelled`, `order_ready`, `order_updated`.
-The same events also arrive as push notifications (channel `offers` for `new_offer`, `orders` for the rest) with the event in `data`.
+The same events also arrive as push notifications (channel `offers` for `new_offer`, `orders` for the rest) with the event as JSON text in `data.event`.

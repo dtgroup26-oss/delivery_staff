@@ -1,5 +1,7 @@
 # Fresh & Safe – Delivery Staff App: Plan
 
+> **Update, December 2026:** the app was moved from React Native (Expo) to **Flutter**, and push goes straight through Firebase, without Expo. Where this plan names Expo or React Native, see [`README.md`](./README.md) instead.
+
 Status: **v3 approved** (admin-managed hours + popup). Web work on branch `feature/delivery_staff`; app repo `dtgroup26-oss/delivery_staff`.
 
 ## 1. What already exists (found in `FreshandSafe/`)
