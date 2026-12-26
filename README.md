@@ -58,6 +58,8 @@ Without `key.properties` the app is signed with a test key. That is fine for try
 
 Both files are private: never put them in Git or send them to anyone.
 
+A closed or locked phone keeps ringing until the rider opens the order or the offer time (60 seconds) is over.
+
 Without Firebase, orders still ring: while the rider is online, the location service looks for new offers about every 15 seconds. But if the phone stops that service to save battery, nothing rings, so set up Firebase before real use.
 
 ## 4. Build the APK

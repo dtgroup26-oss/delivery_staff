@@ -100,8 +100,7 @@ class Api {
       Profile.fromJson(await _json('GET', '/rider/me?app_version=${Uri.encodeQueryComponent(appVersion())}'));
 
   /// Returns whether the server can really send push to this phone.
-  Future<bool> setPushToken(String token) async =>
-      (await _json('PUT', '/rider/push-token', body: {'token': token}))['push'] == true;
+  Future<void> setPushToken(String token) => _json('PUT', '/rider/push-token', body: {'token': token});
 
   Future<void> logout() => _send('POST', '/rider/auth/logout', reportUnauthorized: false);
 

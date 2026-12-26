@@ -24,7 +24,6 @@ abstract final class Storage {
   static const _serverKey = 'rider_server_url';
   static const _logoutMessageKey = 'rider_logout_message';
   static const _backgroundAskedKey = 'bg_location_asked';
-  static const _pushKey = 'push_registered';
   static const _toneKey = 'offer_tone';
   static const _notifiedKey = 'bg_offer_notified';
 
@@ -64,13 +63,10 @@ abstract final class Storage {
   static Future<bool> backgroundAsked() async => await _prefs.getBool(_backgroundAskedKey) ?? false;
   static Future<void> markBackgroundAsked() => _prefs.setBool(_backgroundAskedKey, true);
 
-  /// With working push the server's notification rings, so the location service stays quiet.
-  static Future<bool> pushRegistered() async => await _prefs.getBool(_pushKey) ?? false;
-  static Future<void> setPushRegistered(bool value) => _prefs.setBool(_pushKey, value);
-
   static Future<String?> offerTone() => _prefs.getString(_toneKey);
   static Future<void> setOfferTone(String? tone) => _prefs.setString(_toneKey, tone ?? 'classic');
 
+  /// The last offer that rang as a notification, so push and the location service do not both ring for it.
   static Future<int?> notifiedOffer() => _prefs.getInt(_notifiedKey);
   static Future<void> setNotifiedOffer(int id) => _prefs.setInt(_notifiedKey, id);
 }

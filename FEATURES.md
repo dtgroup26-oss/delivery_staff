@@ -100,11 +100,11 @@ Going offline with active orders asks for confirmation. If the location permissi
 
 ### How new orders arrive
 1. **Live connection** `/ws/rider` while the app is open: ping every 25 s, reconnects with increasing waits, stops on code 4401.
-2. **Push notification**, also when the phone is locked.
+2. **Push notification**, also when the phone is locked. It keeps ringing and vibrating until the rider opens it or the offer time (60 seconds) is over.
 3. **Check every 10 s** while online with the app open.
-4. **Check from the location service** when the app is in the background and push is not set up.
+4. **Check from the location service** when the app is in the background, in case a push did not arrive. It also stops the ringing when an offer is withdrawn.
 
-The same offer is only shown once.
+The same offer only starts ringing once.
 
 ### Alerts
 - Five built-in tones: classic, bell, siren, beep, chime. The admin picks one, or uploads one.

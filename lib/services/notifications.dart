@@ -80,8 +80,21 @@ Future<void> createChannels() async {
   );
 }
 
-/// Rings for a new offer from the background, when push is not available.
-Future<void> showOfferNotification(Offer offer, String? tone) async {
+/// Rings for a new offer while the app is closed or the phone is locked, until the rider opens it or the
+/// offer ends. The same offer never starts ringing twice.
+Future<void> ringForOffer(Offer offer) async {
+  if (await Storage.notifiedOffer() == offer.offerId) return;
+  final now = DateTime.now();
+  final left = offer.deadline(now).difference(now);
+  if (left < const Duration(seconds: 1)) return;
+  await _showOfferNotification(offer, await Storage.offerTone(), left);
+  await Storage.setNotifiedOffer(offer.offerId); // only once shown, so a failure is tried again
+}
+
+/// Android's FLAG_INSISTENT: repeats the sound and vibration until the notification is opened or removed.
+const _keepRinging = 4;
+
+Future<void> _showOfferNotification(Offer offer, String? tone, Duration left) async {
   final (id, name, sound) = _offerChannels[tone] ?? _offerChannels['classic']!;
   await _plugin.show(
     id: _offerNotificationId,
@@ -98,6 +111,8 @@ Future<void> showOfferNotification(Offer offer, String? tone) async {
         visibility: NotificationVisibility.public,
         sound: RawResourceAndroidNotificationSound(sound),
         vibrationPattern: _offerVibration,
+        additionalFlags: Int32List.fromList([_keepRinging]),
+        timeoutAfter: left.inMilliseconds,
         color: AppColors.brand,
       ),
     ),
@@ -121,12 +136,32 @@ Future<void> _showOrderNotification(String? title, String? body, Json event) => 
   ),
 );
 
+/// Stops the ringing notification of an offer.
+Future<void> clearOfferNotification() async {
+  try {
+    await _plugin.cancel(id: _offerNotificationId);
+  } catch (_) {
+    // nothing to clear
+  }
+}
+
 Future<void> clearNotifications() async {
   try {
     await _plugin.cancelAll();
   } catch (_) {
     // nothing to clear
   }
+}
+
+/// Firebase runs this in its own isolate when a push arrives while the app is closed or in the background.
+/// Only offers are handled here; Android shows the other updates itself.
+@pragma('vm:entry-point')
+Future<void> onBackgroundPush(RemoteMessage message) async {
+  final event = eventFromData(message.data);
+  if (event == null || event['type'] != 'new_offer') return;
+  if (await Storage.token() == null) return; // logged out
+  await initLocalNotifications();
+  await ringForOffer(Offer.fromJson(event));
 }
 
 Future<bool> askNotificationPermission() async => (await Permission.notification.request()).isGranted;
@@ -159,6 +194,7 @@ Future<void> setupNotifications(void Function(Json event) onTap) async {
     if (event != null) onTap(event);
   }
 
+  FirebaseMessaging.onBackgroundMessage(onBackgroundPush);
   FirebaseMessaging.onMessageOpenedApp.listen(tapped);
   FirebaseMessaging.onMessage.listen((m) {
     final event = eventFromData(m.data);
@@ -184,22 +220,16 @@ Future<void> registerPush() async {
     final allowed = await askNotificationPermission();
     // ignore: deprecated_member_use
     final token = _firebaseReady && allowed ? await FirebaseMessaging.instance.getToken() : null;
-    if (token == null) {
-      await Storage.setPushRegistered(false);
-    } else {
-      await _sendToken(token);
-    }
+    if (token != null) await _sendToken(token);
   } catch (e) {
     debugPrint('Push registration failed: $e');
-    await Storage.setPushRegistered(false);
   }
 }
 
 Future<void> _sendToken(String token) async {
   try {
-    // false when the server has no Firebase key: then the location service keeps looking for offers
-    await Storage.setPushRegistered(await api.setPushToken(token));
-  } catch (_) {
-    await Storage.setPushRegistered(false);
+    await api.setPushToken(token);
+  } catch (e) {
+    debugPrint('The push address was not saved: $e'); // the location service still looks for offers
   }
 }

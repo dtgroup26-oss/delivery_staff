@@ -85,4 +85,4 @@ The server treats a rider as reachable only if it heard from the app in the last
 ## Live channel
 `ws(s)://{SERVER}/ws/rider`; first message `{"type":"auth","token":"<token>"}` within 10 s (server answers `{"type":"auth_ok"}`, or closes with code 4401 if the login is refused or later revoked); then send `"ping"` every 25 s. Messages (`type`):
 `new_offer` (Offer fields), `offer_expired`, `offer_cancelled`, `order_assigned`, `order_removed`, `order_cancelled`, `order_ready`, `order_updated`.
-The same events also arrive as push notifications (channel `offers` for `new_offer`, `orders` for the rest) with the event as JSON text in `data.event`.
+The same events also arrive by push, with the event as JSON text in `data.event`. `new_offer` is a data-only message: the app shows it itself, so that it can keep ringing. The others are notifications on channel `orders`.

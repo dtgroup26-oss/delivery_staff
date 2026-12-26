@@ -123,6 +123,7 @@ class LiveState extends ChangeNotifier with WidgetsBindingObserver {
     final nav = navigator.currentState;
     if (nav == null) return;
     _closeOfferScreen();
+    unawaited(clearOfferNotification()); // the offer screen rings from here on
     _offer = offer;
     final route = MaterialPageRoute<void>(
       fullscreenDialog: true,
@@ -150,6 +151,7 @@ class LiveState extends ChangeNotifier with WidgetsBindingObserver {
 
   void _finishOffer(int offerId, [String? message]) {
     _handled.add(offerId);
+    unawaited(clearOfferNotification());
     if (_offer?.offerId == offerId) _closeOfferScreen();
     if (message != null) showToast(message);
   }

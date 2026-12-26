@@ -25,7 +25,7 @@ void dutyServiceMain() {
 }
 
 /// Runs in its own isolate inside an Android foreground service, so it keeps working with the screen off
-/// and after the app is swiped away. Sends the rider's position and, without push, rings for new offers.
+/// and after the app is swiped away. Sends the rider's position and rings for offers that push did not bring.
 class _DutyTask extends TaskHandler {
   StreamSubscription<Position>? _positions;
   Duration _interval = const Duration(seconds: 15);
@@ -99,11 +99,13 @@ class _DutyTask extends TaskHandler {
     _offerCheckRunning = true;
     try {
       if (await FlutterForegroundTask.isAppOnForeground) return; // the offer screen handles it
-      if (await Storage.pushRegistered()) return; // the server's push rings
+      final rang = await Storage.notifiedOffer(); // before asking: a push may arrive meanwhile
       final offer = await api.currentOffer();
-      if (offer == null || await Storage.notifiedOffer() == offer.offerId) return;
-      await showOfferNotification(offer, await Storage.offerTone());
-      await Storage.setNotifiedOffer(offer.offerId); // only once shown, so a failure is tried again
+      if (offer != null) {
+        await ringForOffer(offer);
+      } else if (rang != null && await Storage.notifiedOffer() == rang) {
+        await clearOfferNotification(); // cancelled, or given to someone else
+      }
     } catch (e) {
       debugPrint('Background offer check failed: $e');
     } finally {
